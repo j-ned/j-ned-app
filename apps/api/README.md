@@ -404,18 +404,21 @@ Collecte de page-views/events custom du portfolio public + agrégation quotidien
 - `analytics_event` (events custom : `project_click`, `article_view`, `cv_download`, purgé après 30j)
 - `daily_stat` (rollup quotidien, conservé indéfiniment, unique sur `date`)
 
-**8 endpoints sous `/api/analytics`** :
+**11 endpoints sous `/api/analytics`** :
 
-| Méthode | Chemin                                                              | Auth | Rôle                                                                                                        |
-| ------- | ------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------- |
-| POST    | `/analytics/track`                                                  | ❌   | Track page-view ou event custom. Fire-and-forget, 204. **Throttle 10/sec/IP**. Filtre les bots via `isbot`. |
-| GET     | `/analytics/stats/overview`                                         | ✅   | Totaux (visitors, pv, sessions, bounceRate, avgDuration, eventCounts) sur une date range.                   |
-| GET     | `/analytics/stats/chart`                                            | ✅   | Time-series quotidien (`daily_stat` + agrégation live pour aujourd'hui).                                    |
-| GET     | `/analytics/stats/metrics?type=url\|referrer\|browser\|country\|os` | ✅   | Top N par dimension.                                                                                        |
-| GET     | `/analytics/stats/active`                                           | ✅   | Sessions actives (5 dernières minutes).                                                                     |
-| GET     | `/analytics/stats/projects`                                         | ✅   | Top projets cliqués.                                                                                        |
-| GET     | `/analytics/stats/articles`                                         | ✅   | Top articles vus.                                                                                           |
-| GET     | `/analytics/stats/cv-downloads`                                     | ✅   | Total + timeline 30j.                                                                                       |
+| Méthode | Chemin                                                              | Auth | Rôle                                                                                                                                                          |
+| ------- | ------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST    | `/analytics/track`                                                  | ❌   | Track page-view ou event custom. Fire-and-forget, 204. **Throttle 10/sec/IP**. Filtre les bots via `isbot`.                                                   |
+| GET     | `/analytics/stats/overview`                                         | ✅   | Totaux (visitors, pv, sessions, bounceRate, avgDuration, eventCounts) sur une date range.                                                                     |
+| GET     | `/analytics/stats/chart`                                            | ✅   | Time-series quotidien (`daily_stat` + agrégation live pour aujourd'hui).                                                                                      |
+| GET     | `/analytics/stats/metrics?type=url\|referrer\|browser\|country\|os` | ✅   | Top N par dimension.                                                                                                                                          |
+| GET     | `/analytics/stats/active`                                           | ✅   | Sessions actives (5 dernières minutes).                                                                                                                       |
+| GET     | `/analytics/stats/projects`                                         | ✅   | Top projets cliqués.                                                                                                                                          |
+| GET     | `/analytics/stats/articles`                                         | ✅   | Top articles vus.                                                                                                                                             |
+| GET     | `/analytics/stats/articles-read`                                    | ✅   | Top articles lus jusqu'au bout (`article_read`).                                                                                                              |
+| GET     | `/analytics/stats/cta`                                              | ✅   | Clics sur les appels à l'action, par emplacement (`cta_click`).                                                                                               |
+| GET     | `/analytics/stats/event-counts?type=contact_submit\|outbound_click` | ✅   | Comptes par `entityId` : emplacement du formulaire (`contact_submit`) ou canal (`outbound_click`). Pas `/stats/events` : EasyPrivacy bloque ce chemin en XHR. |
+| GET     | `/analytics/stats/cv-downloads`                                     | ✅   | Total + timeline 30j.                                                                                                                                         |
 
 **Privacy** : pas de cookies posés/lus ; IP utilisée uniquement pour hash de session + lookup pays, jamais persistée ; User-Agent jamais persisté brut (parsé en `browser`/`os`) ; session hash = `SHA256(IP + UA + YYYY-MM-DD UTC)`, non réversible, change chaque jour ; bots filtrés à l'entrée.
 
