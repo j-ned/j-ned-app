@@ -225,7 +225,7 @@
       }
     ]
   },
-  "events": {
+  "event-counts": {
     "contact_submit": [
       {
         "entityId": "home",
