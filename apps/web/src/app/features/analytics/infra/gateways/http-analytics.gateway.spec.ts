@@ -532,7 +532,7 @@ describe('HttpAnalyticsGateway', () => {
 
   describe('détail des conversions', () => {
     it.each(['contact_submit', 'outbound_click'] as const)(
-      'getEventCounts(%s) émet GET /<base>/analytics/stats/events avec type + dates + withCredentials',
+      'getEventCounts(%s) émet GET /<base>/analytics/stats/event-counts avec type + dates + withCredentials',
       async (type) => {
         const { gateway, httpController } = configureBrowser();
         const expected: EventCount[] = [
@@ -544,7 +544,7 @@ describe('HttpAnalyticsGateway', () => {
 
         const req = httpController.expectOne(
           (r) =>
-            r.url === `${API}/analytics/stats/events` &&
+            r.url === `${API}/analytics/stats/event-counts` &&
             r.params.get('type') === type &&
             r.params.get('startDate') === '2026-09-07' &&
             r.params.get('endDate') === '2026-10-07',
@@ -747,7 +747,7 @@ describe('HttpAnalyticsGateway: lectures de l’admin derrière l’intercepteur
     },
     {
       read: 'getEventCounts',
-      path: 'events',
+      path: 'event-counts',
       call: (g): Observable<unknown> =>
         g.getEventCounts('contact_submit', '2026-09-07', '2026-10-07'),
     },

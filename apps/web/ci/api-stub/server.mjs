@@ -156,7 +156,7 @@ async function readAdmin(pathname, searchParams) {
   const stats = pathname.match(/^\/api\/analytics\/stats\/([a-z-]+)$/);
   if (!stats) return null;
   const segment = (await readFixture('analytics-stats'))[stats[1]];
-  // `metrics` et `events` sont indexés par le paramètre `type` de la requête.
+  // `metrics` et `event-counts` sont indexés par le paramètre `type` de la requête.
   const type = searchParams.get('type');
   const body = type === null ? segment : segment?.[type];
   return body === undefined ? [404, { message: 'Not Found' }] : [200, body];

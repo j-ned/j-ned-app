@@ -159,7 +159,7 @@ export class HttpAnalyticsGateway extends AnalyticsGateway {
     startDate?: string,
     endDate?: string,
   ): Observable<EventCount[]> {
-    return this.getStats<EventCount[]>('events', {
+    return this.getStats<EventCount[]>('event-counts', {
       type,
       ...this.buildDateParams(startDate, endDate),
     });

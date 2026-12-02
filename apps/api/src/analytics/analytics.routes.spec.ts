@@ -26,7 +26,7 @@ describe('analytics routes', () => {
 
   const getEvents = (query: Record<string, string>, target = app) =>
     target.request(
-      `/api/analytics/stats/events?${new URLSearchParams(query).toString()}`,
+      `/api/analytics/stats/event-counts?${new URLSearchParams(query).toString()}`,
     );
 
   const track = (body: unknown, ip = '203.0.113.10', target = app) =>
@@ -41,7 +41,7 @@ describe('analytics routes', () => {
       body: JSON.stringify(body),
     });
 
-  describe('GET stats/events', () => {
+  describe('GET stats/event-counts', () => {
     it('Given no admin session, When requested, Then 401 without calling the service', async () => {
       const res = await getEvents({ type: 'contact_submit' }, build(denyAll));
 
@@ -90,7 +90,7 @@ describe('analytics routes', () => {
       'articles',
       'articles-read',
       'cta',
-      'events?type=contact_submit',
+      'event-counts?type=contact_submit',
       'cv-downloads',
     ])('Given no admin session, When GET stats/%s, Then 401', async (path) => {
       const res = await build(denyAll).request(`/api/analytics/stats/${path}`);
@@ -107,7 +107,7 @@ describe('analytics routes', () => {
       'articles',
       'articles-read',
       'cta',
-      'events?type=contact_submit',
+      'event-counts?type=contact_submit',
       'cv-downloads',
     ];
 

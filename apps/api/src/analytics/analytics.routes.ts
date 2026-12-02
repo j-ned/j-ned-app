@@ -89,7 +89,8 @@ export function analyticsRoutes(
       )
 
       // Comptes par entityId : placement (contact_submit) ou canal (outbound_click).
-      .get('/stats/events', throttleSession(requireAuth), async (c) =>
+      // Pas `/stats/events` : EasyPrivacy (liste par défaut d'uBlock Origin) bloque ce chemin en XHR.
+      .get('/stats/event-counts', throttleSession(requireAuth), async (c) =>
         reply(c, await stats.events(queryParams(c, eventsQuerySchema))),
       )
 
