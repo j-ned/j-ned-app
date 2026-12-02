@@ -8,7 +8,7 @@ export const ID = '00000000-0000-4000-8000-000000000000';
 // Statistiques dont le paramètre `type` est obligatoire (400 sans lui).
 const STAT_QUERY: Readonly<Record<string, string>> = {
   metrics: '?type=url',
-  events: '?type=contact_submit',
+  'event-counts': '?type=contact_submit',
 };
 
 export const ADMIN_ROUTES: readonly Route[] = [
@@ -21,7 +21,7 @@ export const ADMIN_ROUTES: readonly Route[] = [
     'articles',
     'articles-read',
     'cta',
-    'events',
+    'event-counts',
     'cv-downloads',
   ].map((stat): Route => ({
     method: 'GET',
