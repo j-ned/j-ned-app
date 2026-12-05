@@ -37,4 +37,41 @@ describe('ToastStore', () => {
 
     expect(titles()).toEqual([{ severity: 'success', summary: 'Message envoyé' }]);
   });
+
+  describe('lifetime', () => {
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    it.each<ToastSeverity>(['success', 'info'])(
+      'Given a %s toast without a lifetime When 3 seconds pass Then it is gone',
+      (severity) => {
+        store.add({ severity, detail: 'Détail' });
+
+        vi.advanceTimersByTime(3000);
+
+        expect(store.messages()).toEqual([]);
+      },
+    );
+
+    it.each<ToastSeverity>(['error', 'warn'])(
+      'Given a %s toast without a lifetime When a minute passes Then it stays until closed',
+      (severity) => {
+        store.add({ severity, detail: 'techChoices.4.why: Trop grand' });
+
+        vi.advanceTimersByTime(60_000);
+        expect(titles()).toHaveLength(1);
+
+        store.dismiss(store.messages()[0]?.id ?? -1);
+        expect(store.messages()).toEqual([]);
+      },
+    );
+
+    it('Given an error toast with its own lifetime When that lifetime passes Then it is gone', () => {
+      store.add({ severity: 'error', detail: 'Détail', life: 5000 });
+
+      vi.advanceTimersByTime(5000);
+
+      expect(store.messages()).toEqual([]);
+    });
+  });
 });
