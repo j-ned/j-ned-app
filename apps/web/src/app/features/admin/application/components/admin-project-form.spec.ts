@@ -521,6 +521,81 @@ describe('AdminProjectForm: cellules de rangée vides', () => {
   });
 });
 
+// Bornes de l'API (`tech-choice.dto.ts`, `architecture-decision.dto.ts`) : au-delà, le PATCH répond 400.
+const ROW_CELL_LIMITS = [
+  {
+    add: 'tech-choice-add',
+    cell: 'tech-choice-techno',
+    other: 'tech-choice-why',
+    max: 100,
+    message: "L'outil ne doit pas dépasser 100\u00a0caractères",
+  },
+  {
+    add: 'tech-choice-add',
+    cell: 'tech-choice-why',
+    other: 'tech-choice-techno',
+    max: 500,
+    message: 'La raison ne doit pas dépasser 500\u00a0caractères',
+  },
+  {
+    add: 'decision-add',
+    cell: 'decision-text',
+    other: 'decision-rationale',
+    max: 150,
+    message: 'La décision ne doit pas dépasser 150\u00a0caractères',
+  },
+  {
+    add: 'decision-add',
+    cell: 'decision-rationale',
+    other: 'decision-text',
+    max: 500,
+    message: 'La justification ne doit pas dépasser 500\u00a0caractères',
+  },
+] as const;
+
+describe('AdminProjectForm: longueur des cellules de rangée', () => {
+  async function fillRow(
+    spec: (typeof ROW_CELL_LIMITS)[number],
+    length: number,
+  ): Promise<RenderedForm> {
+    const rendered = await renderForm({ project: editableProject({ kind: 'demo' }) });
+    await pressTestId(rendered.fixture, spec.add);
+    await typeIn(rendered, spec.other, 'texte');
+    await typeIn(rendered, spec.cell, 'a'.repeat(length));
+    return rendered;
+  }
+
+  it.each(ROW_CELL_LIMITS)(
+    'Given $cell exactly at $max characters When the form is submitted Then it is sent without error',
+    async (spec) => {
+      const rendered = await fillRow(spec, spec.max);
+
+      await submitForm(rendered);
+
+      expect({
+        error: byTestId(rendered.host, `${spec.cell}-error`),
+        submitted: rendered.submitted.length,
+      }).toEqual({ error: null, submitted: 1 });
+    },
+  );
+
+  it.each(ROW_CELL_LIMITS)(
+    'Given $cell one character over $max When the form is submitted Then nothing is emitted and a role=alert error gives the limit',
+    async (spec) => {
+      const rendered = await fillRow(spec, spec.max + 1);
+
+      await submitForm(rendered);
+      const error = byTestId(rendered.host, `${spec.cell}-error`);
+
+      expect({
+        submitted: rendered.submitted.length,
+        role: error?.getAttribute('role'),
+        message: normalized(error),
+      }).toEqual({ submitted: 0, role: 'alert', message: spec.message });
+    },
+  );
+});
+
 describe('AdminProjectForm: identité, erreur annoncée et reliée', () => {
   const IDENTITY_FIELDS = [
     { testId: 'admin-project-title', errorId: 'project-title-error' },

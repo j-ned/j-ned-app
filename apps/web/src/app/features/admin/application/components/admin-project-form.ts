@@ -1,8 +1,12 @@
 import { Component, input, model, output } from '@angular/core';
 import { FormField, FormRoot, applyEach, form, maxLength, required } from '@angular/forms/signals';
 import {
+  DECISION_MAX_LENGTH,
+  DECISION_RATIONALE_MAX_LENGTH,
   PROJECT_FACT_MAX_LENGTH,
   PROJECT_PITCH_MAX_LENGTH,
+  TECH_CHOICE_TECHNO_MAX_LENGTH,
+  TECH_CHOICE_WHY_MAX_LENGTH,
   type ProjectInput,
 } from '@features/projects/domain/models/project.model';
 import { isProjectKind } from '@features/projects/domain/is-project-kind';
@@ -153,10 +157,22 @@ export class AdminProjectForm {
       applyEach(path.techChoices, (item) => {
         required(item.techno, { message: REQUIRED_MESSAGE });
         required(item.why, { message: REQUIRED_MESSAGE });
+        maxLength(item.techno, TECH_CHOICE_TECHNO_MAX_LENGTH, {
+          message: `L'outil ne doit pas dépasser ${TECH_CHOICE_TECHNO_MAX_LENGTH}\u00a0caractères`,
+        });
+        maxLength(item.why, TECH_CHOICE_WHY_MAX_LENGTH, {
+          message: `La raison ne doit pas dépasser ${TECH_CHOICE_WHY_MAX_LENGTH}\u00a0caractères`,
+        });
       });
       applyEach(path.architectureDecisions, (item) => {
         required(item.decision, { message: REQUIRED_MESSAGE });
         required(item.rationale, { message: REQUIRED_MESSAGE });
+        maxLength(item.decision, DECISION_MAX_LENGTH, {
+          message: `La décision ne doit pas dépasser ${DECISION_MAX_LENGTH}\u00a0caractères`,
+        });
+        maxLength(item.rationale, DECISION_RATIONALE_MAX_LENGTH, {
+          message: `La justification ne doit pas dépasser ${DECISION_RATIONALE_MAX_LENGTH}\u00a0caractères`,
+        });
       });
     },
     {
