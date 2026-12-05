@@ -5,6 +5,11 @@ export type ProjectKindCounts = Readonly<Record<ProjectKind, number>>;
 
 export const PROJECT_PITCH_MAX_LENGTH = 160;
 export const PROJECT_FACT_MAX_LENGTH = 80;
+// Bornes de l'API sur les rangées « Pourquoi ces outils » et « Décisions d'architecture ».
+export const TECH_CHOICE_TECHNO_MAX_LENGTH = 100;
+export const TECH_CHOICE_WHY_MAX_LENGTH = 500;
+export const DECISION_MAX_LENGTH = 150;
+export const DECISION_RATIONALE_MAX_LENGTH = 500;
 
 export type ProjectImage = {
   readonly id: string;

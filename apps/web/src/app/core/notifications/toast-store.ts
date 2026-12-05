@@ -2,7 +2,14 @@ import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import type { ToastEntry, ToastMessage, ToastSeverity } from '@shared/ui/toast.types';
 import { injectIsBrowser } from '@core/ssr/inject-is-browser';
 
-const DEFAULT_LIFE_MS = 3000;
+// Une erreur ou un avertissement reste jusqu'à sa fermeture : la cause d'un refus (champ trop long…)
+// doit pouvoir être lue, ce que 3 secondes ne permettent pas toujours. `0` : pas de fermeture auto.
+const DEFAULT_LIFE_MS: Record<ToastSeverity, number> = {
+  success: 3000,
+  info: 3000,
+  warn: 0,
+  error: 0,
+};
 
 const DEFAULT_SUMMARY: Record<ToastSeverity, string> = {
   success: 'Succès',
@@ -30,7 +37,7 @@ export class ToastStore {
       severity,
       summary: message.summary ?? DEFAULT_SUMMARY[severity],
       ...(message.detail !== undefined && { detail: message.detail }),
-      life: message.life ?? DEFAULT_LIFE_MS,
+      life: message.life ?? DEFAULT_LIFE_MS[severity],
     };
 
     this.messages.update((current) => [...current, entry]);
