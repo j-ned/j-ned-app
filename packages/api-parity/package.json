@@ -15,7 +15,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "otplib": "^13.6.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
