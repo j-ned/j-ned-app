@@ -15,6 +15,11 @@ updates:
       # Les types suivent le runtime épinglé par `engines` et l'image `node:26-alpine`.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # TypeScript 7 (compilateur natif) n'expose plus l'API dont dépendent le compilateur Angular,
+      # typescript-eslint et ts-jest. À retirer quand `@angular/compiler-cli` l'acceptera dans sa
+      # plage `peerDependencies.typescript`.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       # Le framework, son lint et le compilateur ne se montent qu'ensemble : chaque version
       # d'Angular borne la plage de TypeScript qu'elle accepte.
