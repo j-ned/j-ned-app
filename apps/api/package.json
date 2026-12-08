@@ -39,7 +39,7 @@
     "argon2": "^0.45.2",
     "drizzle-orm": "^0.45.4",
     "file-type": "^22.3.0",
-    "hono": "^4.13.23",
+    "hono": "^5.0.0",
     "isbot": "^5.2.4",
     "jsonwebtoken": "^9.0.3",
     "otplib": "^13.6.0",

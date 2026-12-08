@@ -117,7 +117,7 @@ export function queryParams<T>(c: Context, schema: z.ZodType<T>): T {
   const plain = Object.fromEntries(
     Object.entries(raw).map(([key, values]) => [
       key,
-      values.length === 1 ? values[0] : values,
+      values?.length === 1 ? values[0] : values,
     ]),
   );
   return validateDto(schema, plain);
