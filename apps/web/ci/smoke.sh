@@ -73,6 +73,13 @@ curl -fsS -D /tmp/c3.txt -o /dev/null http://127.0.0.1:3000/projects
 grep -qiE '^x-cache-status: (MISS|EXPIRED)' /tmp/c3.txt || { echo "entrée non renouvelée"; cat /tmp/c3.txt; exit 1; }
 curl -fsS -D /tmp/healthz-headers.txt -o /dev/null http://127.0.0.1:3000/healthz
 ! grep -qi '^x-cache-status' /tmp/healthz-headers.txt || { echo "/healthz mis en cache"; cat /tmp/healthz-headers.txt; exit 1; }
+# Un chemin que nginx et Angular lisent différemment ne remplace pas la page publique en cache
+for crafted in '/blog%2f../about' '/blog/x%2f..%2f..%2fabout' '/blog/../about'; do
+  sleep 3
+  curl -s --path-as-is -o /dev/null "http://127.0.0.1:3000$crafted"
+  status=$(curl -s -o /tmp/poisoned.html -w '%{http_code}' http://127.0.0.1:3000/about)
+  test "$status" = "200" && grep -q 'data-testid="about-lead"' /tmp/poisoned.html || { echo "cache de /about empoisonné par $crafted ($status)"; exit 1; }
+done
 # Routes rendues : lecture seule, nginx refuse toute écriture
 for method in POST DELETE; do
   test "$(curl -s -o /dev/null -w '%{http_code}' -X "$method" http://127.0.0.1:3000/blog)" = "403" || { echo "$method /blog accepté"; exit 1; }

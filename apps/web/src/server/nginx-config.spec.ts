@@ -93,6 +93,15 @@ describe('nginx configuration', () => {
     it('forces the host, so that a request never picks the canonical origin', () => {
       expect(proxy()).toContain('proxy_set_header Host nedellec-julien.fr');
     });
+
+    it('caches a page under the exact target sent to Node, never under the path decoded by nginx', () => {
+      const cache = directivesOf(/ssr-cache\.conf <<'CACHE'\n([\s\S]*?)\nCACHE/) ?? [];
+
+      expect({
+        rawTargetRelayed: proxy().includes('proxy_pass http://127.0.0.1:4000'),
+        cacheKeys: cache.filter((directive) => directive.startsWith('proxy_cache_key')),
+      }).toEqual({ rawTargetRelayed: true, cacheKeys: ['proxy_cache_key "$request_uri"'] });
+    });
   });
 
   // Tout le trafic arrive par le tunnel Cloudflare, puis Traefik.
