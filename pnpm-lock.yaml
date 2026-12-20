@@ -39,8 +39,8 @@ importers:
         specifier: ^3.1189.0
         version: 3.1189.0
       '@hono/node-server':
-        specifier: ^2.1.11
-        version: 2.1.11(hono@5.0.1)
+        specifier: ^2.1.13
+        version: 2.1.13(hono@5.0.3)
       '@sentry/node':
         specifier: 11.26.0
         version: 11.26.0(rollup@4.61.0)(webpack@5.106.0)
@@ -54,8 +54,8 @@ importers:
         specifier: ^22.3.0
         version: 22.3.0
       hono:
-        specifier: ^5.0.1
-        version: 5.0.1
+        specifier: ^5.0.3
+        version: 5.0.3
       isbot:
         specifier: ^5.2.5
         version: 5.2.5
@@ -1258,8 +1258,8 @@ packages:
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
 
-  '@hono/node-server@2.1.11':
-    resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
+  '@hono/node-server@2.1.13':
+    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
@@ -4380,8 +4380,8 @@ packages:
     resolution: {integrity: sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==}
     engines: {node: '>=12.0.0'}
 
-  hono@5.0.1:
-    resolution: {integrity: sha512-siurwv4W+0FS3eK2HSrvq01HB3HPC4dQCKtjiKVArZfCFgZldKjAqjrSJwjGTFY3oDjOrholT29hcV/VzMiiWw==}
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
     engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
@@ -7390,9 +7390,9 @@ snapshots:
   '@harperfast/extended-iterable@1.0.5':
     optional: true
 
-  '@hono/node-server@2.1.11(hono@5.0.1)':
+  '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
-      hono: 5.0.1
+      hono: 5.0.3
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -10206,7 +10206,7 @@ snapshots:
 
   highlight.js@11.12.0: {}
 
-  hono@5.0.1: {}
+  hono@5.0.3: {}
 
   hookified@1.15.1: {}
 
