@@ -140,9 +140,11 @@ PROXY
 # servie si Node ou l'API échoue (Node répond 503 quand l'amont tombe). Seuls 200 et 404 sont mis en
 # cache, jamais une 503. Le Cache-Control de Node (`no-cache`, pour le navigateur) est ignoré ici,
 # sinon nginx ne garderait rien.
+# Clé : la cible brute (`$request_uri`), celle que `proxy_pass` transmet à Node. `$uri` est décodé et
+# normalisé : `/blog%2f../about`, rendu autrement par Angular, y prendrait la place de `/about`.
 RUN cat > /etc/nginx/snippets/ssr-cache.conf <<'CACHE'
 proxy_cache ssr;
-proxy_cache_key "$uri$is_args$args";
+proxy_cache_key "$request_uri";
 proxy_cache_valid 200 404 1s;
 proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
 proxy_cache_background_update off;
